@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5fbf7" />
+  <title>FitTrack — Your Personal Fitness Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="authScreen" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand"><span class="brand-mark">✦</span> FitTrack</div>
+      <div class="art-copy">
+        <span class="eyebrow">YOUR JOURNEY. YOUR PACE.</span>
+        <h1>Small steps.<br><em>Stronger you.</em></h1>
+        <p>Build healthy habits, celebrate every milestone and grow into your best self.</p>
+        <div class="art-stats"><div><b>01</b><small>Move daily</small></div><div><b>02</b><small>Track progress</small></div><div><b>03</b><small>Keep growing</small></div></div>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="art-footer">🌱 Progress, not perfection.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">✦</span> FitTrack</div>
+        <span class="eyebrow">WELCOME TO FITTRACK</span>
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="muted" id="authSubtitle">Sign in to continue your wellness journey.</p>
+        <div class="auth-tabs"><button class="tab active" id="loginTab" type="button">Log in</button><button class="tab" id="registerTab" type="button">Create account</button></div>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden">Your name<input id="nameInput" autocomplete="name" placeholder="Enter your name"></label>
+          <label>Email address<input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="passwordInput" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required></label>
+          <button class="primary-btn full" id="authSubmit" type="submit">Log in <span>→</span></button>
+        </form>
+        <p class="auth-note">Your fitness data stays in this browser on this device.</p>
+        <p id="authMessage" class="form-message" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#"><span class="brand-mark">✦</span> FitTrack</a>
+      <div class="profile-mini"><div class="avatar" id="sideAvatar">G</div><div><b id="sideName">Friend</b><small>Personal wellness</small></div></div>
+      <div class="nav-label">MENU</div>
+      <nav>
+        <button class="nav-link active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-view="activities"><span>↗</span> Activities</button>
+        <button class="nav-link" data-view="garden"><span>🌱</span> My garden</button>
+        <button class="nav-link" data-view="wellness"><span>♡</span> Wellness</button>
+        <button class="nav-link" data-view="progress"><span>◷</span> Progress</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-tip"><span>✧ A gentle reminder</span><p>Consistency is built one small choice at a time.</p></div><button id="logoutBtn" class="logout-btn">↪ Log out</button></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow" id="todayLabel">TODAY</span><h2 id="pageTitle">Good day, Friend 👋</h2></div><div class="top-actions"><span class="date-pill" id="dateText"></span><div class="avatar top-avatar" id="topAvatar">G</div></div></header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-banner"><div><span class="eyebrow light">YOUR DAILY CHECK-IN</span><h2>Every move counts.</h2><p id="dailyQuote">You don't have to be extreme, just consistent.</p><button class="light-btn" data-go="activities">Log an activity <span>→</span></button></div><div class="banner-art"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="banner-plant">🌿</span></div></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR SNAPSHOT</span><h3>Today's activity</h3></div><span class="muted small" id="todayDateSmall"></span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon mint">👟</span><span class="metric-label">Steps</span></div><strong id="stepsValue">0</strong><div class="progress-track"><div id="stepsBar" class="progress-fill mint-fill"></div></div><small><span id="stepsGoalText">0</span> / 8,000 steps goal</small></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon peach">🔥</span><span class="metric-label">Calories burned</span></div><strong id="caloriesValue">0 <i>kcal</i></strong><div class="progress-track"><div id="caloriesBar" class="progress-fill peach-fill"></div></div><small>Daily goal: 400 kcal</small></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon lilac">⏱</span><span class="metric-label">Workout time</span></div><strong id="minutesValue">0 <i>min</i></strong><div class="progress-track"><div id="minutesBar" class="progress-fill lilac-fill"></div></div><small>Daily goal: 30 minutes</small></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">💧</span><span class="metric-label">Water</span></div><strong id="waterValue">0 <i>ml</i></strong><div class="progress-track"><div id="waterBar" class="progress-fill blue-fill"></div></div><small>Daily goal: 2,000 ml</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel weekly-panel"><div class="panel-heading"><div><span class="eyebrow">KEEP YOUR RHYTHM</span><h3>Weekly activity</h3></div><span class="legend"><i></i> Calories</span></div><div class="chart" id="weeklyChart"></div><div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></article>
+          <article class="panel garden-card"><div class="panel-heading"><div><span class="eyebrow">GROW WITH EVERY STEP</span><h3>Your fitness garden</h3></div><span class="plant-level" id="gardenLevel">Level 1</span></div><div class="garden-visual" id="gardenVisual">🌱</div><h4 id="gardenTitle">A little seedling</h4><p id="gardenDescription">Log activities to help your garden grow.</p><div class="progress-track"><div id="gardenBar" class="progress-fill green-fill"></div></div><small id="gardenProgress">0 / 3 activities to next stage</small><button class="text-btn" data-go="garden">Visit your garden →</button></article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">TODAY'S PLAN</span><h3>Mini challenge</h3></div><span class="challenge-icon">🎯</span></div><div id="challengeCard" class="challenge-card"><b>Take a 10-minute walk</b><p>A short walk is a lovely way to reset.</p><button class="outline-btn" id="completeChallenge">Mark as complete</button></div></article>
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">RECENT MOVEMENT</span><h3>Latest activities</h3></div><button class="text-btn" data-go="activities">View all →</button></div><div id="recentActivities" class="activity-list"><div class="empty-state">Your activities will appear here.</div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-activities">
+        <div class="section-heading"><div><span class="eyebrow">MAKE IT COUNT</span><h3>Activity tracker</h3><p class="muted">Log your movement and celebrate showing up.</p></div></div>
+        <div class="content-grid activity-layout">
+          <article class="panel form-panel"><h3>Log an activity</h3><form id="activityForm" class="stack-form"><label>Exercise type<select id="exerciseType"><option>Walking</option><option>Running</option><option>Cycling</option><option>Strength training</option><option>Yoga</option><option>Dance</option><option>Swimming</option><option>Other</option></select></label><div class="two-fields"><label>Duration (minutes)<input id="exerciseDuration" type="number" min="1" max="600" placeholder="30" required></label><label>Calories burned<input id="exerciseCalories" type="number" min="0" max="10000" placeholder="120" required></label></div><label>Date<input id="activityDate" type="date" required></label><button class="primary-btn" type="submit">＋ Save activity</button><p id="activityMessage" class="form-message"></p></form><div class="hint-box">Tip: You can estimate calories from your fitness device or use a reasonable estimate. Values are for personal tracking.</div></article>
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR MOVEMENT</span><h3>Activity history</h3></div><span class="count-pill" id="activityCount">0 entries</span></div><div id="activityHistory" class="history-list"><div class="empty-state">No activities logged yet.</div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-garden">
+        <div class="section-heading"><div><span class="eyebrow">YOUR HABITS ARE BLOOMING</span><h3>My fitness garden 🌱</h3><p class="muted">Each activity adds a little growth. Missing a day never resets your progress.</p></div></div>
+        <article class="panel garden-main"><div class="garden-big" id="gardenBig">🌱</div><div><span class="eyebrow">YOUR CURRENT STAGE</span><h2 id="gardenStage">A little seedling</h2><p id="gardenLong">Your journey begins with one small step. Keep adding activities to help your plant grow.</p><div class="progress-track wide"><div id="gardenBarBig" class="progress-fill green-fill"></div></div><small id="gardenProgressBig">0 / 3 activities to next stage</small></div></article>
+        <div class="milestone-grid" id="gardenStages"></div>
+      </section>
+
+      <section class="view" id="view-wellness">
+        <div class="section-heading"><div><span class="eyebrow">CARE FOR THE WHOLE YOU</span><h3>Wellness check-in</h3><p class="muted">Track how you feel, hydrate and notice progress beyond weight.</p></div></div>
+        <div class="content-grid wellness-layout">
+          <article class="panel form-panel"><h3>Daily wellness</h3><form id="wellnessForm" class="stack-form"><label>Water intake (ml)<input id="waterInput" type="number" min="0" max="10000" placeholder="1500" required></label><label>Weight (kg)<input id="weightInput" type="number" min="20" max="400" step="0.1" placeholder="Optional"></label><label>Waist measurement (cm)<input id="waistInput" type="number" min="30" max="250" step="0.1" placeholder="Optional"></label><div class="two-fields"><label>Sleep (hours)<input id="sleepInput" type="number" min="0" max="24" step="0.5" placeholder="7"></label><label>Energy level<select id="energyInput"><option value="Good">Good</option><option value="Okay">Okay</option><option value="Low">Low</option><option value="Great">Great</option></select></label></div><label>How is your mood today?<select id="moodInput"><option value="😊 Happy">😊 Happy</option><option value="😌 Calm">😌 Calm</option><option value="😐 Neutral">😐 Neutral</option><option value="😴 Tired">😴 Tired</option><option value="😟 Stressed">😟 Stressed</option></select></label><button class="primary-btn" type="submit">Save wellness check-in</button><p id="wellnessMessage" class="form-message"></p></form></article>
+          <article class="panel"><span class="eyebrow">A KIND WORD FOR TODAY</span><div class="quote-mark">“</div><h2 class="motivation" id="motivationText">You showed up today. That's already a victory.</h2><button class="outline-btn" id="newQuote">Another little reminder ↻</button><div class="divider"></div><h3>Today's check-in</h3><div id="wellnessSummary" class="wellness-summary"><div class="empty-state">Save your wellness check-in to see your daily notes.</div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="section-heading"><div><span class="eyebrow">LOOK HOW FAR YOU'VE COME</span><h3>Your progress</h3><p class="muted">A weekly view of your activity and personal milestones.</p></div></div>
+        <div class="metric-grid progress-metrics"><article class="metric-card"><span class="metric-label">Total workouts</span><strong id="totalWorkouts">0</strong><small>All logged activities</small></article><article class="metric-card"><span class="metric-label">Total minutes</span><strong id="totalMinutes">0</strong><small>Time spent moving</small></article><article class="metric-card"><span class="metric-label">Calories burned</span><strong id="totalCalories">0</strong><small>From logged workouts</small></article><article class="metric-card"><span class="metric-label">Active days</span><strong id="activeDays">0</strong><small>Days with movement</small></article></div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">LAST 7 DAYS</span><h3>Daily calories</h3></div></div><div id="progressChart" class="chart tall-chart"></div><div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></article><article class="panel"><span class="eyebrow">YOUR TRANSFORMATION</span><h3>Personal milestones</h3><div id="milestoneList" class="milestone-list"></div></article></div>
+      </section>
+      <footer class="app-footer">Made for progress, not perfection. <span>FitTrack © 2026</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
